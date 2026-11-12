@@ -45,3 +45,7 @@ next-env.d.ts
 
 # vitest cache
 /.vitest/
+
+# mutation testing
+/.stryker-tmp
+/reports

@@ -1,0 +1,26 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portfolio@0.1.0 trace
+> node scripts/trace.mjs
+
+FR-1  boundaries.test.ts, valuation.property.test.ts, valuation.test.ts
+FR-2  valuation.property.test.ts, valuation.test.ts
+FR-3  valuation.property.test.ts, valuation.test.ts
+FR-4  boundaries.test.ts, valuation.property.test.ts, valuation.test.ts
+FR-5  boundaries.test.ts, valuation.test.ts
+FR-6  addresses.test.ts, boundaries.test.ts
+FR-7  boundaries.test.ts, discovery.test.ts, portfolio.test.ts
+FR-8  boundaries.test.ts, portfolio.test.ts, prices.test.ts
+FR-9  route.test.ts
+FR-10 NO AUTOMATED TEST
+QR-1  route.test.ts
+QR-2  valuation.test.ts
+LR-1  boundaries.test.ts, format.test.ts
+LR-2  NO AUTOMATED TEST
+RR-1  boundaries.test.ts, proxy.test.ts
+RR-2  addresses.test.ts, boundaries.test.ts
+RR-3  discovery.test.ts, portfolio.test.ts
+RR-4  boundaries.test.ts, proxy.test.ts
+RR-5  NO AUTOMATED TEST
+
+16/19 requirements have an automated test; 3 without.

@@ -17,7 +17,10 @@ type Behaviour = {
   failMulticall?: boolean;
   failGetPool?: boolean;
   failNative?: boolean;
+  failBalanceOf?: string[]; // token addresses (lowercase) whose balanceOf call fails
+  badMeta?: Record<string, "symbol" | "decimals">; // token (lowercase) -> metadata call that fails
 };
+let getPoolCalls = 0;
 const behaviours = new Map<number, Behaviour>();
 
 const cfg = (key: string, id: number, market = true) => ({
@@ -52,6 +55,7 @@ vi.mock("viem", async (orig) => ({
       },
       readContract: async ({ functionName }: { functionName: string }) => {
         if (functionName === "getPool") {
+          getPoolCalls++;
           if (b.failGetPool) throw new Error("pool lookup failed");
           return "0x00000000000000000000000000000000000000d1";
         }
@@ -65,10 +69,18 @@ vi.mock("viem", async (orig) => ({
           // viem returns bare values when allowFailure is false, {status, result} otherwise.
           const ok = (result: unknown) => (allowFailure === false ? result : { status: "success", result });
           switch (c.functionName) {
-            case "decimals": return ok(6);
-            case "symbol": return ok("TKN");
+            case "decimals":
+              if (b.badMeta?.[c.address.toLowerCase()] === "decimals") return { status: "failure", error: new Error("decimals") };
+              return ok(6);
+            case "symbol":
+              if (b.badMeta?.[c.address.toLowerCase()] === "symbol") return { status: "failure", error: new Error("symbol") };
+              return ok("TKN");
             case "getReserveTokensAddresses": return ok([ATOKEN, STABLE_DEBT, VAR_DEBT]);
-            case "balanceOf": return ok(b.balances[c.address.toLowerCase()] ?? BigInt(0));
+            case "balanceOf":
+              if (b.failBalanceOf?.includes(c.address.toLowerCase())) return { status: "failure", error: new Error("balanceOf") };
+              return ok(b.balances[c.address.toLowerCase()] ?? BigInt(0));
+            // LO3: health factor 1.5 (18 decimals) for the account-data multicall.
+            case "getUserAccountData": return ok([BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(15) * BigInt(10) ** BigInt(17)]);
             default: return { status: "failure", error: new Error(c.functionName) };
           }
         });
@@ -98,6 +110,7 @@ beforeEach(() => {
   fetchPrices.mockResolvedValue(new Map([["coingecko:ethereum", { price: 2000 }]]));
 });
 afterEach(() => {
+  getPoolCalls = 0;
   delete process.env.PORTFOLIO_ADDRESSES;
   vi.clearAllMocks();
 });
@@ -186,6 +199,110 @@ describe("FR-8 price attachment", () => {
     const h = holdingsOf(r);
     expect(h.find((x) => x.token === "0x00000000000000000000000000000000000000e1")!.marketPrice).toBeNull();
     expect(h.find((x) => x.token === CURATED)!.marketPrice).toBe(3);
+  });
+});
+
+// LO3: tests added after the first mutation run (docs/evidence/lo3-mutation-run-1.txt) showed surviving mutants here.
+describe("LO3 additional behaviour (found by mutation analysis)", () => {
+  it("reports the native balance as a trusted wallet holding with a stable id", async () => {
+    const r = await (await load())();
+    const native = holdingsOf(r).find((h) => h.chainKey === "GOOD" && h.token === "native")!;
+    expect(native).toMatchObject({ symbol: "ETH", amount: 1, kind: "wallet", trusted: true, priceKey: "coingecko:ethereum" });
+    expect(native.id).toBe(`good:${USER}:native:wallet:`.toLowerCase());
+    expect(holdingsOf(r).some((h) => h.chainKey === "BAD" && h.token === "native")).toBe(false); // zero balance omitted
+  });
+
+  it("reports a health factor for a market where the user has debt", async () => {
+    const r = await (await load())();
+    expect(r.addresses[0].healthFactors).toEqual([{ chainName: "GOOD", market: "Mkt", healthFactor: 1.5 }]);
+  });
+
+  it("omits the health factor when there is no debt", async () => {
+    behaviours.get(1)!.balances[STABLE_DEBT] = BigInt(0);
+    behaviours.get(1)!.balances[VAR_DEBT] = BigInt(0);
+    const r = await (await load())();
+    expect(r.addresses[0].healthFactors).toEqual([]);
+  });
+
+  it("counts failed balance calls of trusted tokens only", async () => {
+    const UNTRUSTED = "0x00000000000000000000000000000000000000e2";
+    discoverTokens.mockResolvedValue([UNTRUSTED]);
+    behaviours.get(1)!.failBalanceOf = [CURATED, UNTRUSTED];
+    const r = await (await load())();
+    expect(r.errors).toContain("GOOD: 1 balance calls failed");
+  });
+
+  it("attaches holdings to the right address when several are tracked", async () => {
+    const OTHER = "0x0000000000000000000000000000000000000002";
+    process.env.PORTFOLIO_ADDRESSES = `${USER}:One,${OTHER}:Two`;
+    const r = await (await load())();
+    expect(r.addresses.map((a) => a.label)).toEqual(["One", "Two"]);
+    for (const a of r.addresses) {
+      expect(a.holdings.length).toBeGreaterThan(0);
+      expect(a.holdings.every((h) => h.id.includes(a.address.toLowerCase()))).toBe(true);
+      expect(a.holdings.every((h) => !("user" in h))).toBe(true);
+    }
+  });
+
+  it("accepts a price at exactly the 0.5 confidence threshold for untrusted tokens", async () => {
+    const UNTRUSTED = "0x00000000000000000000000000000000000000e3";
+    discoverTokens.mockResolvedValue([UNTRUSTED]);
+    behaviours.get(1)!.balances[UNTRUSTED] = BigInt(1_000_000);
+    fetchPrices.mockResolvedValue(new Map([["good:" + UNTRUSTED, { price: 7, confidence: 0.5 }]]));
+    const r = await (await load())();
+    expect(holdingsOf(r).find((h) => h.token === UNTRUSTED)!.marketPrice).toBe(7);
+  });
+
+  it("returns manual asset prices keyed by price key, null when absent", async () => {
+    fetchPrices.mockResolvedValue(new Map([["coingecko:bitcoin", { price: 50_000 }]]));
+    const r = await (await load())();
+    expect(r.assetPrices).toEqual({ "coingecko:bitcoin": 50_000, "coingecko:solana": null });
+  });
+
+  it("caches market metadata for exactly one hour", async () => {
+    vi.useFakeTimers();
+    try {
+      const get = await load();
+      await get();
+      const afterFirst = getPoolCalls;
+      expect(afterFirst).toBeGreaterThan(0);
+      await get();
+      expect(getPoolCalls).toBe(afterFirst); // served from cache
+      vi.advanceTimersByTime(60 * 60 * 1000 - 1);
+      await get();
+      expect(getPoolCalls).toBe(afterFirst); // 1 ms before expiry: still cached
+      vi.advanceTimersByTime(1);
+      await get();
+      expect(getPoolCalls).toBeGreaterThan(afterFirst); // exactly at the TTL: reloaded
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("happy path: no errors and exactly the expected holdings", async () => {
+    const r = await (await load())();
+    expect(r.errors).toEqual([]);
+    expect(holdingsOf(r).map((h) => h.id).sort()).toEqual(
+      [
+        `good:${USER}:native:wallet:`,
+        `good:${USER}:${CURATED}:wallet:`,
+        `good:${USER}:${ASSET}:supply:mkt`,
+        `good:${USER}:${ASSET}:debt:mkt`,
+      ].map((s) => s.toLowerCase()).sort(),
+    );
+    expect(Object.keys(r.addresses[0]).sort()).toEqual(["address", "healthFactors", "holdings", "label"]);
+  });
+
+  it("falls back to symbol UNKNOWN when only the symbol call fails, and skips tokens whose decimals fail", async () => {
+    const NOSYM = "0x00000000000000000000000000000000000000f1";
+    const NODEC = "0x00000000000000000000000000000000000000f2";
+    discoverTokens.mockResolvedValue([NOSYM, NODEC]);
+    behaviours.get(1)!.balances[NOSYM] = BigInt(1_000_000);
+    behaviours.get(1)!.balances[NODEC] = BigInt(1_000_000);
+    behaviours.get(1)!.badMeta = { [NOSYM]: "symbol", [NODEC]: "decimals" };
+    const r = await (await load())();
+    expect(holdingsOf(r).find((h) => h.token === NOSYM)).toMatchObject({ symbol: "UNKNOWN", amount: 1, trusted: false });
+    expect(holdingsOf(r).some((h) => h.token === NODEC)).toBe(false);
   });
 });
 

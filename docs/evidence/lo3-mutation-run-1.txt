@@ -1,0 +1,2127 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[32m09:30:14 (36308) INFO ProjectReader[39m Found 9 of 45 file(s) to be mutated.
+[32m09:30:14 (36308) INFO Instrumenter[39m Instrumented 9 source file(s) with 705 mutant(s)
+[32m09:30:15 (36308) INFO ConcurrencyTokenProvider[39m Creating 7 test runner process(es).
+[32m09:30:15 (36308) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m09:30:17 (36308) INFO DryRunExecutor[39m Initial test run succeeded. Ran 62 tests in 2 seconds (net 274.3940010000001 ms, overhead 1869.6059989999999 ms).
+
+All tests
+  addresses.test.ts
+    ✓ FR-6 parsing > parses labels, de-duplicates case-insensitively and shortens default labels [line 10] (killed 11)
+    ✓ FR-6 parsing > returns [] when unset [line 17] (killed 2)
+    ✓ RR-2 invalid input > throws naming the bad address [line 23] (killed 1)
+  chains.test.ts
+    ✓ rpcUrlFor: RPC selection precedence > uses the per-chain override first [line 10] (killed 3)
+    ✓ rpcUrlFor: RPC selection precedence > uses Alchemy when only the key is set [line 15] (killed 4)
+    ✓ rpcUrlFor: RPC selection precedence > falls back to the default when the chain has no Alchemy network [line 20] (killed 2)
+    ~ rpcUrlFor: RPC selection precedence > falls back to the default with no env at all [line 25] (covered 7)
+    ✘ CHAINS configuration > has unique keys and well-formed addresses [line 33] (covered 0)
+  discovery.test.ts
+    ✓ discoverTokens: source selection > returns [] when neither Alchemy nor Blockscout is available [line 27] (killed 4)
+    ✓ discoverTokens: source selection > prefers Alchemy when a key is set [line 33] (killed 11)
+    ✓ discoverTokens: source selection > uses Blockscout without a key [line 39] (killed 5)
+    ✓ discoverTokens via Blockscout > keeps only ERC-20 tokens and accepts address_hash or address [line 48] (killed 8)
+    ✓ discoverTokens via Blockscout > throws on an HTTP error (RR-3: caller reports it) [line 60] (killed 2)
+    ✓ discoverTokens via Alchemy > drops zero and null balances [line 69] (killed 10)
+    ✓ discoverTokens via Alchemy > follows pageKey and sends it on the next request [line 74] (killed 8)
+    ✓ discoverTokens via Alchemy > stops after 5 pages [line 85] (killed 1)
+    ✓ discoverTokens via Alchemy > throws on HTTP error and on a JSON-RPC error [line 92] (killed 4)
+    ✓ discoverTokens via Alchemy > tolerates a response with no result [line 99] (killed 2)
+  format.test.ts
+    ✓ LR-1 number and address formatting > formats USD with 2 decimals, or whole dollars on request [line 6] (killed 4)
+    ✓ LR-1 number and address formatting > shows small prices in 3 significant digits [line 11] (killed 9)
+    ✓ LR-1 number and address formatting > chooses amount precision by magnitude [line 16] (killed 19)
+    ✓ LR-1 number and address formatting > shortens addresses [line 24] (killed 5)
+    ✓ LR-1 number and address formatting > describes elapsed time [line 27] (killed 20)
+  portfolio.test.ts
+    ✓ FR-7 lending positions > merges stable and variable debt of one reserve into a single holding [line 108] (killed 115)
+    ✓ FR-7 lending positions > reports aTokens as supply and not as a wallet balance [line 115] (killed 24)
+    ✓ RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails [line 126] (killed 3)
+    ✓ RR-3 partial failure > reports a failing price request and still returns holdings [line 133] (killed 5)
+    ✓ RR-3 partial failure > reports a failing token discovery call and still returns holdings [line 141] (killed 3)
+    ✓ RR-3 partial failure > reports a failing lending market lookup and still returns wallet holdings [line 148] (killed 7)
+    ✓ RR-3 partial failure > reports a failing native balance call and still returns token holdings [line 155] (killed 3)
+    ✓ FR-8 price attachment > attaches market prices from the price map to holdings and eth price [line 164] (killed 11)
+    ✓ FR-8 price attachment > ignores low-confidence prices for untrusted tokens only [line 176] (killed 7)
+  prices.test.ts
+    ✓ FR-8 chunking > fetches 130 unique keys in 3 requests of at most 60 keys [line 10] (killed 13)
+    ✓ FR-8 chunking > makes no request for an empty key list [line 19] (killed 1)
+    ✓ FR-8 chunking > lower-cases keys and merges results from all chunks [line 26] (killed 6)
+    ✓ FR-8 chunking > skips entries without a numeric price [line 32] (killed 1)
+    ✓ FR-8 chunking > rejects when DefiLlama answers with an error status [line 38] (killed 2)
+  proxy.test.ts
+    ✓ RR-1 basic auth > passes everything when APP_PASSWORD is unset [line 13] (killed 3)
+    ✓ RR-1 basic auth > rejects missing credentials with 401 and WWW-Authenticate [line 16] (killed 6)
+    ✓ RR-1 basic auth > accepts correct credentials and rejects wrong ones [line 22] (killed 22)
+    ~ RR-1 basic auth > allows passwords containing a colon [line 27] (covered 33)
+    ~ RR-4 malformed Authorization header > returns 401 for a header with no colon [line 34] (covered 32)
+    ✓ RR-4 malformed Authorization header > returns 401 for invalid base64 [line 40] (killed 1)
+  route.test.ts
+    ✓ FR-9 GET /api/portfolio > returns the PortfolioResponse JSON with cache-control: no-store [line 11] (killed 5)
+    ✓ FR-9 GET /api/portfolio > returns 500 with the error message when loading throws [line 19] (killed 3)
+    ✘ QR-1 route time limit > declares maxDuration of 60 s [line 28] (covered 0)
+  valuation.property.test.ts
+    ✓ valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive [line 35] (killed 12)
+    ✓ valuation properties > FR-2: a market price always wins [line 48] (killed 2)
+    ✓ valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable [line 56] (killed 8)
+    ✓ valuation properties > FR-4: total = supplied-side + wallet - borrowed; volatile = total - net stable; holdings sorted by |value| [line 66] (killed 25)
+  valuation.test.ts
+    ✓ FR-1 value = amount x price, debt negative > values a wallet holding [line 27] (killed 7)
+    ✓ FR-1 value = amount x price, debt negative > makes debt negative [line 30] (killed 3)
+    ✓ FR-2 price precedence > prefers market over user default [line 36] (killed 1)
+    ✓ FR-2 price precedence > uses user default when no market price [line 41] (killed 3)
+    ✓ FR-2 price precedence > falls back to ETH price for ETH derivatives [line 45] (killed 10)
+    ✓ FR-2 price precedence > pegs trusted stablecoins to 1 [line 49] (killed 8)
+    ✓ FR-2 price precedence > gives value 0 and source none otherwise [line 53] (killed 2)
+    ~ FR-3 spam tokens > does not count an untrusted WETH as ETH [line 60] (covered 89)
+    ✓ FR-3 spam tokens > does not peg or count an unpriced untrusted USDC as stable [line 63] (killed 4)
+    ✓ FR-4 summary totals > computes supplied, borrowed, stable and volatile [line 70] (killed 12)
+    ✓ FR-5 manual assets > values BTC with market price and SOL with default [line 88] (killed 16)
+    ~ QR-2 valuation speed > values 500 holdings in under 50 ms [line 102] (covered 84)
+
+[Survived] MethodExpression
+src/lib/server/addresses.ts:16:35
+-       const [addr, ...labelParts] = entry.trim().split(":");
++       const [addr, ...labelParts] = entry.split(":");
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 9 more tests!
+
+
+[Survived] BlockStatement
+src/lib/server/addresses.ts:18:46
+-       if (!isAddress(addr, { strict: false })) {
+-         throw new Error(`Invalid address in PORTFOLIO_ADDRESSES: ${addr}`);
+-       }
++       if (!isAddress(addr, { strict: false })) {}
+Tests ran:
+    RR-2 invalid input > throws naming the bad address
+
+
+[Survived] BooleanLiteral
+src/lib/server/addresses.ts:18:36
+-       if (!isAddress(addr, { strict: false })) {
++       if (!isAddress(addr, { strict: true })) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 8 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/addresses.ts:18:9
+-       if (!isAddress(addr, { strict: false })) {
++       if (false) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 8 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/addresses.ts:18:26
+-       if (!isAddress(addr, { strict: false })) {
++       if (!isAddress(addr, {})) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 8 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/addresses.ts:26:14
+-         label: labelParts.join(":").trim() || `${address.slice(0, 6)}…${address.slice(-4)}`,
++         label: labelParts.join(":") || `${address.slice(0, 6)}…${address.slice(-4)}`,
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 7 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/addresses.ts:26:30
+-         label: labelParts.join(":").trim() || `${address.slice(0, 6)}…${address.slice(-4)}`,
++         label: labelParts.join("").trim() || `${address.slice(0, 6)}…${address.slice(-4)}`,
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 7 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/discovery.ts:12:7
+-     if (alchemyKey && cfg.alchemyNetwork) return discoverViaAlchemy(cfg.alchemyNetwork, alchemyKey, user);
++     if (alchemyKey || cfg.alchemyNetwork) return discoverViaAlchemy(cfg.alchemyNetwork, alchemyKey, user);
+Tests ran:
+    discoverTokens: source selection > returns [] when neither Alchemy nor Blockscout is available
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens: source selection > uses Blockscout without a key
+  and 7 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/discovery.ts:18:81
+-     const res = await fetch(`${baseUrl}/api/v2/addresses/${user}/token-balances`, {
+-       cache: "no-store",
+-       signal: AbortSignal.timeout(15_000),
+-     });
++     const res = await fetch(`${baseUrl}/api/v2/addresses/${user}/token-balances`, {});
+Tests ran:
+    discoverTokens: source selection > uses Blockscout without a key
+    discoverTokens via Blockscout > keeps only ERC-20 tokens and accepts address_hash or address
+    discoverTokens via Blockscout > throws on an HTTP error (RR-3: caller reports it)
+
+
+[Survived] StringLiteral
+src/lib/server/discovery.ts:19:12
+-       cache: "no-store",
++       cache: "",
+Tests ran:
+    discoverTokens: source selection > uses Blockscout without a key
+    discoverTokens via Blockscout > keeps only ERC-20 tokens and accepts address_hash or address
+    discoverTokens via Blockscout > throws on an HTTP error (RR-3: caller reports it)
+
+
+[Survived] StringLiteral
+src/lib/server/discovery.ts:35:15
+-         method: "POST",
++         method: "",
+Tests ran:
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens via Alchemy > drops zero and null balances
+    discoverTokens via Alchemy > follows pageKey and sends it on the next request
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/discovery.ts:38:18
+-           jsonrpc: "2.0",
++           jsonrpc: "",
+Tests ran:
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens via Alchemy > drops zero and null balances
+    discoverTokens via Alchemy > follows pageKey and sends it on the next request
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/discovery.ts:40:17
+-           method: "alchemy_getTokenBalances",
++           method: "",
+Tests ran:
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens via Alchemy > drops zero and null balances
+    discoverTokens via Alchemy > follows pageKey and sends it on the next request
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/discovery.ts:36:34
+-         headers: { "content-type": "application/json" },
++         headers: { "content-type": "" },
+Tests ran:
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens via Alchemy > drops zero and null balances
+    discoverTokens via Alchemy > follows pageKey and sends it on the next request
+  and 3 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/discovery.ts:36:16
+-         headers: { "content-type": "application/json" },
++         headers: {},
+Tests ran:
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens via Alchemy > drops zero and null balances
+    discoverTokens via Alchemy > follows pageKey and sends it on the next request
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/discovery.ts:43:14
+-         cache: "no-store",
++         cache: "",
+Tests ran:
+    discoverTokens: source selection > prefers Alchemy when a key is set
+    discoverTokens via Alchemy > drops zero and null balances
+    discoverTokens via Alchemy > follows pageKey and sends it on the next request
+  and 3 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/discovery.ts:52:51
+-       for (const t of json.result?.tokenBalances ?? []) {
++       for (const t of json.result?.tokenBalances ?? ["Stryker was here"]) {
+Tests ran:
+    discoverTokens via Alchemy > tolerates a response with no result
+
+
+[NoCoverage] ConditionalExpression
+src/lib/server/portfolio.ts:81:48
+-       healthFactors: healthFactors.filter((h) => h.user === address).map(omitUser),
++       healthFactors: healthFactors.filter((h) => true).map(omitUser),
+
+[NoCoverage] ConditionalExpression
+src/lib/server/portfolio.ts:81:48
+-       healthFactors: healthFactors.filter((h) => h.user === address).map(omitUser),
++       healthFactors: healthFactors.filter((h) => false).map(omitUser),
+
+[NoCoverage] EqualityOperator
+src/lib/server/portfolio.ts:81:48
+-       healthFactors: healthFactors.filter((h) => h.user === address).map(omitUser),
++       healthFactors: healthFactors.filter((h) => h.user !== address).map(omitUser),
+
+[NoCoverage] StringLiteral
+src/lib/server/portfolio.ts:199:31
+-     if (failed > 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
++     if (failed > 0) errors.push(``);
+
+[NoCoverage] ObjectLiteral
+src/lib/server/portfolio.ts:240:26
+-         healthFactors.push({
+-           user: debtPairs[i].user,
+-           chainName: cfg.name,
+-           market: debtPairs[i].market.market.name,
+-           healthFactor: Number(formatUnits(r.result[5], 18)),
+-         });
++         healthFactors.push({});
+
+[NoCoverage] StringLiteral
+src/lib/server/portfolio.ts:272:77
+-             ? { symbol: symbol.status === "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
++             ? { symbol: symbol.status === "success" ? String(symbol.result) : "", decimals: Number(decimals.result) }
+
+[NoCoverage] ConditionalExpression
+src/lib/server/portfolio.ts:283:17
+-     if (cached && Date.now() - cached.at < METADATA_TTL_MS) return cached.meta;
++     if (cached && true) return cached.meta;
+
+[NoCoverage] EqualityOperator
+src/lib/server/portfolio.ts:283:17
+-     if (cached && Date.now() - cached.at < METADATA_TTL_MS) return cached.meta;
++     if (cached && Date.now() - cached.at <= METADATA_TTL_MS) return cached.meta;
+
+[NoCoverage] EqualityOperator
+src/lib/server/portfolio.ts:283:17
+-     if (cached && Date.now() - cached.at < METADATA_TTL_MS) return cached.meta;
++     if (cached && Date.now() - cached.at >= METADATA_TTL_MS) return cached.meta;
+
+[NoCoverage] ArithmeticOperator
+src/lib/server/portfolio.ts:283:17
+-     if (cached && Date.now() - cached.at < METADATA_TTL_MS) return cached.meta;
++     if (cached && Date.now() + cached.at < METADATA_TTL_MS) return cached.meta;
+
+[Survived] ArithmeticOperator
+src/lib/server/portfolio.ts:13:25
+-   const METADATA_TTL_MS = 60 * 60 * 1000;
++   const METADATA_TTL_MS = 60 * 60 / 1000;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArithmeticOperator
+src/lib/server/portfolio.ts:13:25
+-   const METADATA_TTL_MS = 60 * 60 * 1000;
++   const METADATA_TTL_MS = 60 / 60 * 1000;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:16:39
+-   const addressesProviderAbi = parseAbi([
+-     "function getPool() view returns (address)",
+-     "function getPoolDataProvider() view returns (address)",
+-   ]);
++   const addressesProviderAbi = parseAbi([]);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:20:34
+-   const dataProviderAbi = parseAbi([
+-     "function getAllReservesTokens() view returns ((string symbol, address tokenAddress)[])",
+-     "function getReserveTokensAddresses(address asset) view returns (address aTokenAddress, address stableDebtTokenAddress, address variableDebtTokenAddress)",
+-   ]);
++   const dataProviderAbi = parseAbi([]);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:24:26
+-   const poolAbi = parseAbi([
+-     "function getUserAccountData(address user) view returns (uint256 totalCollateralBase, uint256 totalDebtBase, uint256 availableBorrowsBase, uint256 currentLiquidationThreshold, uint256 ltv, uint256 healthFactor)",
+-   ]);
++   const poolAbi = parseAbi([]);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:42:28
+-     const errors: string[] = [];
++     const errors: string[] = ["Stryker was here"];
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:52:28
+-           return { holdings: [], healthFactors: [], errors: [] };
++           return { holdings: ["Stryker was here"], healthFactors: [], errors: [] };
+Tests ran:
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:52:47
+-           return { holdings: [], healthFactors: [], errors: [] };
++           return { holdings: [], healthFactors: ["Stryker was here"], errors: [] };
+Tests ran:
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:52:59
+-           return { holdings: [], healthFactors: [], errors: [] };
++           return { holdings: [], healthFactors: [], errors: ["Stryker was here"] };
+Tests ran:
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+
+
+[Survived] ArrowFunction
+src/lib/server/portfolio.ts:61:40
+-     const manualKeys = MANUAL_ASSETS.map((a) => a.priceKey);
++     const manualKeys = MANUAL_ASSETS.map(() => undefined);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:62:95
+-     const assetPrices: Record<string, number | null> = Object.fromEntries(manualKeys.map((k) => [k, null]));
++     const assetPrices: Record<string, number | null> = Object.fromEntries(manualKeys.map((k) => []));
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:64:38
+-       const prices = await fetchPrices([ETH_PRICE_KEY, ...manualKeys, ...holdings.map((h) => h.priceKey)]);
++       const prices = await fetchPrices([]);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/server/portfolio.ts:64:85
+-       const prices = await fetchPrices([ETH_PRICE_KEY, ...manualKeys, ...holdings.map((h) => h.priceKey)]);
++       const prices = await fetchPrices([ETH_PRICE_KEY, ...manualKeys, ...holdings.map(() => undefined)]);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/portfolio.ts:66:50
+-       for (const k of manualKeys) assetPrices[k] = prices.get(k)?.price ?? null;
++       for (const k of manualKeys) assetPrices[k] = prices.get(k)?.price && null;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:70:29
+-         const lowConfidence = p.confidence !== undefined && p.confidence < MIN_CONFIDENCE_UNTRUSTED;
++         const lowConfidence = true;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/portfolio.ts:70:29
+-         const lowConfidence = p.confidence !== undefined && p.confidence < MIN_CONFIDENCE_UNTRUSTED;
++         const lowConfidence = p.confidence !== undefined || p.confidence < MIN_CONFIDENCE_UNTRUSTED;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:70:29
+-         const lowConfidence = p.confidence !== undefined && p.confidence < MIN_CONFIDENCE_UNTRUSTED;
++         const lowConfidence = true && p.confidence < MIN_CONFIDENCE_UNTRUSTED;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:70:59
+-         const lowConfidence = p.confidence !== undefined && p.confidence < MIN_CONFIDENCE_UNTRUSTED;
++         const lowConfidence = p.confidence !== undefined && true;
+Tests ran:
+    FR-8 price attachment > ignores low-confidence prices for untrusted tokens only
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:70:59
+-         const lowConfidence = p.confidence !== undefined && p.confidence < MIN_CONFIDENCE_UNTRUSTED;
++         const lowConfidence = p.confidence !== undefined && p.confidence <= MIN_CONFIDENCE_UNTRUSTED;
+Tests ran:
+    FR-8 price attachment > ignores low-confidence prices for untrusted tokens only
+
+
+[Survived] MethodExpression
+src/lib/server/portfolio.ts:80:15
+-       holdings: holdings.filter((h) => h.user === address).map(omitUser),
++       holdings: holdings.map(omitUser),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:80:38
+-       holdings: holdings.filter((h) => h.user === address).map(omitUser),
++       holdings: holdings.filter((h) => true).map(omitUser),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/portfolio.ts:81:20
+-       healthFactors: healthFactors.filter((h) => h.user === address).map(omitUser),
++       healthFactors: healthFactors.map(omitUser),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/server/portfolio.ts:81:41
+-       healthFactors: healthFactors.filter((h) => h.user === address).map(omitUser),
++       healthFactors: healthFactors.filter(() => undefined).map(omitUser),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:98:28
+-     const errors: string[] = [];
++     const errors: string[] = ["Stryker was here"];
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:99:35
+-     const holdings: UserHolding[] = [];
++     const holdings: UserHolding[] = ["Stryker was here"];
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:100:63
+-     const healthFactors: (HealthFactor & { user: Address })[] = [];
++     const healthFactors: (HealthFactor & { user: Address })[] = ["Stryker was here"];
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/portfolio.ts:136:11
+-         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join(":").toLowerCase(),
++         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join(":").toUpperCase(),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:136:11
+-         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join(":").toLowerCase(),
++         id: [].join(":").toLowerCase(),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/portfolio.ts:136:46
+-         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join(":").toLowerCase(),
++         id: [cfg.key, h.user, h.token, h.kind, h.market && ""].join(":").toLowerCase(),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:136:58
+-         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join(":").toLowerCase(),
++         id: [cfg.key, h.user, h.token, h.kind, h.market ?? "Stryker was here!"].join(":").toLowerCase(),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:136:67
+-         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join(":").toLowerCase(),
++         id: [cfg.key, h.user, h.token, h.kind, h.market ?? ""].join("").toLowerCase(),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/portfolio.ts:145:25
+-         client.getBalance({ address: u }).catch((e) => {
++         client.getBalance({}).catch((e) => {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] BlockStatement
+src/lib/server/portfolio.ts:151:30
+-     users.forEach((user, i) => {
+-       if (nativeBalances[i] > BigInt(0)) {
+-         push({
+-           user,
+-           token: "native",
+-           symbol: cfg.native.symbol,
+-           amount: Number(formatUnits(nativeBalances[i], 18)),
+-           kind: "wallet",
+-           trusted: true,
+-           priceKey: cfg.native.llamaId,
+-         });
+-       }
+-     });
++     users.forEach((user, i) => {});
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:152:9
+-       if (nativeBalances[i] > BigInt(0)) {
++       if (true) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] BlockStatement
+src/lib/server/portfolio.ts:152:40
+-       if (nativeBalances[i] > BigInt(0)) {
+-         push({
+-           user,
+-           token: "native",
+-           symbol: cfg.native.symbol,
+-           amount: Number(formatUnits(nativeBalances[i], 18)),
+-           kind: "wallet",
+-           trusted: true,
+-           priceKey: cfg.native.llamaId,
+-         });
+-       }
++       if (nativeBalances[i] > BigInt(0)) {}
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:152:9
+-       if (nativeBalances[i] > BigInt(0)) {
++       if (nativeBalances[i] <= BigInt(0)) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:152:9
+-       if (nativeBalances[i] > BigInt(0)) {
++       if (false) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:152:9
+-       if (nativeBalances[i] > BigInt(0)) {
++       if (nativeBalances[i] >= BigInt(0)) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/portfolio.ts:153:12
+-         push({
+-           user,
+-           token: "native",
+-           symbol: cfg.native.symbol,
+-           amount: Number(formatUnits(nativeBalances[i], 18)),
+-           kind: "wallet",
+-           trusted: true,
+-           priceKey: cfg.native.llamaId,
+-         });
++         push({});
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:155:16
+-           token: "native",
++           token: "",
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:158:15
+-           kind: "wallet",
++           kind: "",
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] BooleanLiteral
+src/lib/server/portfolio.ts:159:18
+-           trusted: true,
++           trusted: false,
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:180:11
+-         if (!meta) continue;
++         if (false) continue;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] BooleanLiteral
+src/lib/server/portfolio.ts:185:123
+-           const base = { user, symbol: r.symbol, decimals: r.decimals, market: m.market.name, underlying: r.asset, trusted: true };
++           const base = { user, symbol: r.symbol, decimals: r.decimals, market: m.market.name, underlying: r.asset, trusted: false };
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:198:44
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter((b, i) => true).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/server/portfolio.ts:198:34
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter(() => undefined).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/portfolio.ts:198:18
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:198:44
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter((b, i) => false).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/portfolio.ts:198:44
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter((b, i) => b.status === "failure" || calls[i].trusted).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:198:44
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter((b, i) => true && calls[i].trusted).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:198:57
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter((b, i) => b.status === "" && calls[i].trusted).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:198:44
+-     const failed = balances.filter((b, i) => b.status === "failure" && calls[i].trusted).length;
++     const failed = balances.filter((b, i) => b.status !== "failure" && calls[i].trusted).length;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:199:7
+-     if (failed > 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
++     if (false) errors.push(`${cfg.name}: ${failed} balance calls failed`);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:199:7
+-     if (failed > 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
++     if (true) errors.push(`${cfg.name}: ${failed} balance calls failed`);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:199:7
+-     if (failed > 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
++     if (failed >= 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:199:7
+-     if (failed > 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
++     if (failed <= 0) errors.push(`${cfg.name}: ${failed} balance calls failed`);
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/portfolio.ts:204:9
+-       if (b.status !== "success" || (b.result as bigint) === BigInt(0)) return;
++       if (b.status !== "success" && b.result as bigint === BigInt(0)) return;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:204:9
+-       if (b.status !== "success" || (b.result as bigint) === BigInt(0)) return;
++       if (false) return;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:204:9
+-       if (b.status !== "success" || (b.result as bigint) === BigInt(0)) return;
++       if (false || (b.result as bigint) === BigInt(0)) return;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:204:35
+-       if (b.status !== "success" || (b.result as bigint) === BigInt(0)) return;
++       if (b.status !== "success" || false) return;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/server/portfolio.ts:206:48
+-       const key = [c.user, c.underlying, c.kind, c.market ?? ""].join(":");
++       const key = [c.user, c.underlying, c.kind, c.market && ""].join(":");
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:206:60
+-       const key = [c.user, c.underlying, c.kind, c.market ?? ""].join(":");
++       const key = [c.user, c.underlying, c.kind, c.market ?? "Stryker was here!"].join(":");
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:206:69
+-       const key = [c.user, c.underlying, c.kind, c.market ?? ""].join(":");
++       const key = [c.user, c.underlying, c.kind, c.market ?? ""].join("");
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/server/portfolio.ts:226:32
+-       ...new Set(holdings.filter((h) => h.kind === "debt").map((h) => `${h.user}|${h.market}`)),
++       ...new Set(holdings.filter(() => undefined).map((h) => `${h.user}|${h.market}`)),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/server/portfolio.ts:225:21
+-     const debtPairs = [
+-       ...new Set(holdings.filter((h) => h.kind === "debt").map((h) => `${h.user}|${h.market}`)),
+-     ].map((k) => {
++     const debtPairs = [].map((k) => {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:226:39
+-       ...new Set(holdings.filter((h) => h.kind === "debt").map((h) => `${h.user}|${h.market}`)),
++       ...new Set(holdings.filter((h) => false).map((h) => `${h.user}|${h.market}`)),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:226:50
+-       ...new Set(holdings.filter((h) => h.kind === "debt").map((h) => `${h.user}|${h.market}`)),
++       ...new Set(holdings.filter((h) => h.kind === "").map((h) => `${h.user}|${h.market}`)),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:229:65
+-       return { user: user as Address, market: markets.find((m) => m.market.name === marketName)! };
++       return { user: user as Address, market: markets.find((m) => true)! };
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:231:7
+-     if (debtPairs.length > 0) {
++     if (true) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:231:7
+-     if (debtPairs.length > 0) {
++     if (false) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:231:7
+-     if (debtPairs.length > 0) {
++     if (debtPairs.length >= 0) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:231:7
+-     if (debtPairs.length > 0) {
++     if (debtPairs.length <= 0) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] BlockStatement
+src/lib/server/portfolio.ts:231:29
+-     if (debtPairs.length > 0) {
+-       const accountData = await client.multicall({
+-         contracts: debtPairs.map(
+-           (p) => ({ address: p.market.pool, abi: poolAbi, functionName: "getUserAccountData", args: [p.user] }) as const,
+-         ),
+-         allowFailure: true,
+-       });
+-       accountData.forEach((r, i) => {
+-         if (r.status !== "success") return;
+-         healthFactors.push({
+-           user: debtPairs[i].user,
+-           chainName: cfg.name,
+-           market: debtPairs[i].market.market.name,
+-           healthFactor: Number(formatUnits(r.result[5], 18)),
+-         });
+-       });
+-     }
++     if (debtPairs.length > 0) {}
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] BooleanLiteral
+src/lib/server/portfolio.ts:236:21
+-         allowFailure: true,
++         allowFailure: false,
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] BlockStatement
+src/lib/server/portfolio.ts:238:35
+-       accountData.forEach((r, i) => {
+-         if (r.status !== "success") return;
+-         healthFactors.push({
+-           user: debtPairs[i].user,
+-           chainName: cfg.name,
+-           market: debtPairs[i].market.market.name,
+-           healthFactor: Number(formatUnits(r.result[5], 18)),
+-         });
+-       });
++       accountData.forEach((r, i) => {});
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:239:11
+-         if (r.status !== "success") return;
++         if (true) return;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:239:24
+-         if (r.status !== "success") return;
++         if (r.status !== "") return;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 5 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/portfolio.ts:253:19
+-     const missing = tokens.filter((t) => !tokenMetaCache.has(`${cfg.key}:${t}`));
++     const missing = tokens;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:253:60
+-     const missing = tokens.filter((t) => !tokenMetaCache.has(`${cfg.key}:${t}`));
++     const missing = tokens.filter((t) => !tokenMetaCache.has(``));
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:254:7
+-     if (missing.length > 0) {
++     if (true) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:254:7
+-     if (missing.length > 0) {
++     if (missing.length >= 0) {
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:271:9
+-           decimals.status === "success"
++           true
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/portfolio.ts:272:13
+-             ? { symbol: symbol.status === "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
++             ? {}
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:272:23
+-             ? { symbol: symbol.status === "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
++             ? { symbol: true ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:272:23
+-             ? { symbol: symbol.status === "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
++             ? { symbol: false ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/server/portfolio.ts:272:23
+-             ? { symbol: symbol.status === "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
++             ? { symbol: symbol.status !== "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:272:41
+-             ? { symbol: symbol.status === "success" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
++             ? { symbol: symbol.status === "" ? String(symbol.result) : "UNKNOWN", decimals: Number(decimals.result) }
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+src/lib/server/portfolio.ts:281:20
+-     const cacheKey = `${cfg.key}:${market.addressesProvider}`;
++     const cacheKey = ``;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:283:7
+-     if (cached && Date.now() - cached.at < METADATA_TTL_MS) return cached.meta;
++     if (false) return cached.meta;
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/portfolio.ts:322:21
+-           debtTokens: [variableDebt, stableDebt].filter((a) => a !== zeroAddress),
++           debtTokens: [variableDebt, stableDebt],
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/server/portfolio.ts:322:62
+-           debtTokens: [variableDebt, stableDebt].filter((a) => a !== zeroAddress),
++           debtTokens: [variableDebt, stableDebt].filter((a) => true),
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] ObjectLiteral
+src/lib/server/portfolio.ts:326:33
+-     marketMetaCache.set(cacheKey, { at: Date.now(), meta });
++     marketMetaCache.set(cacheKey, {});
+Tests ran:
+    FR-7 lending positions > merges stable and variable debt of one reserve into a single holding
+    FR-7 lending positions > reports aTokens as supply and not as a wallet balance
+    RR-3 partial failure > keeps results from a healthy chain when another chain's RPC fails
+  and 6 more tests!
+
+
+[Survived] MethodExpression
+src/lib/server/prices.ts:9:46
+-     const unique = [...new Set(keys.map((k) => k.toLowerCase()))];
++     const unique = [...new Set(keys.map((k) => k.toUpperCase()))];
+Tests ran:
+    FR-8 chunking > fetches 130 unique keys in 3 requests of at most 60 keys
+    FR-8 chunking > lower-cases keys and merges results from all chunks
+    FR-8 chunking > skips entries without a numeric price
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/lib/server/prices.ts:17:91
+-         const res = await fetch(`https://coins.llama.fi/prices/current/${chunk.join(",")}`, {
+-           cache: "no-store",
+-           signal: AbortSignal.timeout(15_000),
+-         });
++         const res = await fetch(`https://coins.llama.fi/prices/current/${chunk.join(",")}`, {});
+Tests ran:
+    FR-8 chunking > fetches 130 unique keys in 3 requests of at most 60 keys
+    FR-8 chunking > lower-cases keys and merges results from all chunks
+    FR-8 chunking > skips entries without a numeric price
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/lib/server/prices.ts:18:16
+-           cache: "no-store",
++           cache: "",
+Tests ran:
+    FR-8 chunking > fetches 130 unique keys in 3 requests of at most 60 keys
+    FR-8 chunking > lower-cases keys and merges results from all chunks
+    FR-8 chunking > skips entries without a numeric price
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:10:7
+-     if (Math.abs(value) < 0.01) return `$${value.toPrecision(3)}`;
++     if (Math.abs(value) <= 0.01) return `$${value.toPrecision(3)}`;
+Tests ran:
+    LR-1 number and address formatting > shows small prices in 3 significant digits
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:17:7
+-     if (abs < 0.0001) return value.toExponential(2);
++     if (abs <= 0.0001) return value.toExponential(2);
+Tests ran:
+    LR-1 number and address formatting > chooses amount precision by magnitude
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:18:7
+-     if (abs >= 1e12) return value.toExponential(3);
++     if (abs > 1e12) return value.toExponential(3);
+Tests ran:
+    LR-1 number and address formatting > chooses amount precision by magnitude
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:19:18
+-     const digits = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
++     const digits = abs > 1000 ? 2 : abs >= 1 ? 4 : 6;
+Tests ran:
+    LR-1 number and address formatting > chooses amount precision by magnitude
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:19:36
+-     const digits = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
++     const digits = abs >= 1000 ? 2 : abs > 1 ? 4 : 6;
+Tests ran:
+    LR-1 number and address formatting > chooses amount precision by magnitude
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:29:7
+-     if (seconds < 60) return "just now";
++     if (seconds <= 60) return "just now";
+Tests ran:
+    LR-1 number and address formatting > describes elapsed time
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:31:7
+-     if (minutes < 60) return `${minutes}m ago`;
++     if (minutes <= 60) return `${minutes}m ago`;
+Tests ran:
+    LR-1 number and address formatting > describes elapsed time
+
+
+[Survived] EqualityOperator
+src/lib/format.ts:33:7
+-     if (hours < 48) return `${hours}h ago`;
++     if (hours <= 48) return `${hours}h ago`;
+Tests ran:
+    LR-1 number and address formatting > describes elapsed time
+
+
+[Survived] MethodExpression
+src/lib/valuation.ts:111:21
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.map((h) => h.ethAmount)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/valuation.ts:111:37
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.filter(() => undefined).map((h) => h.ethAmount)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:111:44
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.filter((h) => true).map((h) => h.ethAmount)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:111:44
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.filter((h) => false).map((h) => h.ethAmount)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/valuation.ts:111:44
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.filter((h) => h.kind === "debt").map((h) => h.ethAmount)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] StringLiteral
+src/lib/valuation.ts:111:55
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.filter((h) => h.kind !== "").map((h) => h.ethAmount)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/valuation.ts:111:67
+-         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map((h) => h.ethAmount)),
++         totalEth: sum(holdings.filter((h) => h.kind !== "debt").map(() => undefined)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] OptionalChaining
+src/lib/valuation.ts:116:29
+-       valueManualAsset(asset, portfolio.assetPrices?.[asset.priceKey] ?? null, settings),
++       valueManualAsset(asset, portfolio.assetPrices[asset.priceKey] ?? null, settings),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] ArithmeticOperator
+src/lib/valuation.ts:118:17
+-     const total = sum(addresses.map((a) => a.total)) + sum(manualAssets.map((a) => a.value));
++     const total = sum(addresses.map(a => a.total)) - sum(manualAssets.map(a => a.value));
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] ArrowFunction
+src/lib/valuation.ts:124:33
+-       totalEth: sum(addresses.map((a) => a.totalEth)),
++       totalEth: sum(addresses.map(() => undefined)),
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:154:23
+-     } else if (isEth && ethPrice !== null) {
++     } else if (isEth && true) {
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/valuation.ts:163:39
+-     const isStable = symbolIsStable && (h.trusted || price !== null);
++     const isStable = symbolIsStable && (h.trusted && price !== null);
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:163:52
+-     const isStable = symbolIsStable && (h.trusted || price !== null);
++     const isStable = symbolIsStable && (h.trusted || false);
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 2 more tests!
+
+
+[Survived] BooleanLiteral
+src/lib/valuation.ts:168:21
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:168:34
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : true ? value / ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:168:34
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : false ? value / ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+src/lib/valuation.ts:168:34
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : price !== null || ethPrice ? value / ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:168:34
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : true && ethPrice ? value / ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] ArithmeticOperator
+src/lib/valuation.ts:168:63
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value * ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/lib/valuation.ts:168:34
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : price === null && ethPrice ? value / ethPrice : sign * h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 3 more tests!
+
+
+[Survived] ArithmeticOperator
+src/lib/valuation.ts:168:82
+-     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign * h.amount;
++     const ethAmount = !isEth ? 0 : price !== null && ethPrice ? value / ethPrice : sign / h.amount;
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/lib/valuation.ts:177:54
+-       marketPrice !== null ? [marketPrice, "market"] : userDefault !== undefined ? [userDefault, "default"] : [null, "none"];
++       marketPrice !== null ? [marketPrice, "market"] : true ? [userDefault, "default"] : [null, "none"];
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] ArrayDeclaration
+src/lib/valuation.ts:177:109
+-       marketPrice !== null ? [marketPrice, "market"] : userDefault !== undefined ? [userDefault, "default"] : [null, "none"];
++       marketPrice !== null ? [marketPrice, "market"] : userDefault !== undefined ? [userDefault, "default"] : [];
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] StringLiteral
+src/lib/valuation.ts:177:116
+-       marketPrice !== null ? [marketPrice, "market"] : userDefault !== undefined ? [userDefault, "default"] : [null, "none"];
++       marketPrice !== null ? [marketPrice, "market"] : userDefault !== undefined ? [userDefault, "default"] : [null, ""];
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 12 more tests!
+
+
+[Survived] ArithmeticOperator
+src/lib/valuation.ts:181:51
+-   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
++   const sum = (xs: number[]) => xs.reduce((a, b) => a - b, 0);
+Tests ran:
+    valuation properties > FR-1: value = sign x amount x price (0 when unpriced); debt never positive
+    valuation properties > FR-2: a market price always wins
+    valuation properties > FR-3: untrusted tokens without a market price are never ETH-priced, pegged or stable
+  and 13 more tests!
+
+
+[Survived] StringLiteral
+src/lib/valuation.ts:21:26
+-     { symbol: "BTC", name: "Bitcoin", priceKey: "coingecko:bitcoin", defaultBalance: 2.171 },
++     { symbol: "BTC", name: "", priceKey: "coingecko:bitcoin", defaultBalance: 2.171 },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:22:26
+-     { symbol: "SOL", name: "Solana", priceKey: "coingecko:solana", defaultBalance: 247 },
++     { symbol: "SOL", name: "", priceKey: "coingecko:solana", defaultBalance: 247 },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:10
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:18
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:37
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "stETH", "wstETH", "", "cbETH", "weETH", "eETH", "mETH", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:54
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "", "eETH", "mETH", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:45
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "stETH", "wstETH", "rETH", "", "weETH", "eETH", "mETH", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:63
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "", "mETH", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:71
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "", "cmETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:12
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:26:79
+-     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "cmETH",
++     "ETH", "WETH", "stETH", "wstETH", "rETH", "cbETH", "weETH", "eETH", "mETH", "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:3
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:21
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:30
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "rsETH", "", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:40
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "rsETH", "frxETH", "", "ETHx", "swETH", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:51
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "", "swETH", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:59
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "", "ankrETH", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:68
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "", "OETH",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:27:79
+-     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "OETH",
++     "osETH", "ezETH", "rsETH", "frxETH", "sfrxETH", "ETHx", "swETH", "ankrETH", "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:11
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:30
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:21
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:47
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:38
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:54
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:62
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "", "sUSDS", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:70
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "", "GHO", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:79
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "", "sGHO", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:86
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "", "stkGHO",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:11
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:31:94
+-     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "stkGHO",
++     "USDC", "USDC.e", "USDbC", "USDT", "USDT0", "DAI", "sDAI", "USDS", "sUSDS", "GHO", "sGHO", "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:3
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:20
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:28
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:36
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:44
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:53
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:63
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "", "USDP", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:74
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "", "TUSD", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:82
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "", "fUSDC", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:90
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "", "fUSDT",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/lib/valuation.ts:32:99
+-     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "fUSDT",
++     "USDe", "sUSDe", "FRAX", "LUSD", "BOLD", "PYUSD", "crvUSD", "scrvUSD", "USDP", "TUSD", "fUSDC", "",
+Ran all tests for this mutant.
+
+[Survived] BooleanLiteral
+src/lib/valuation.ts:39:22
+-     hideSmallBalances: true,
++     hideSmallBalances: false,
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/lib/valuation.ts:40:63
+-     manualBalances: Object.fromEntries(MANUAL_ASSETS.map((a) => [a.symbol, a.defaultBalance])),
++     manualBalances: Object.fromEntries(MANUAL_ASSETS.map((a) => [])),
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/proxy.ts:9:58
+-     const header = request.headers.get("authorization") ?? "";
++     const header = request.headers.get("authorization") ?? "Stryker was here!";
+Tests ran:
+    RR-1 basic auth > rejects missing credentials with 401 and WWW-Authenticate
+
+
+[Survived] ConditionalExpression
+src/proxy.ts:11:7
+-     if (scheme === "Basic" && encoded) {
++     if (true) {
+Tests ran:
+    RR-1 basic auth > rejects missing credentials with 401 and WWW-Authenticate
+    RR-1 basic auth > accepts correct credentials and rejects wrong ones
+    RR-1 basic auth > allows passwords containing a colon
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/proxy.ts:11:7
+-     if (scheme === "Basic" && encoded) {
++     if (true && encoded) {
+Tests ran:
+    RR-1 basic auth > rejects missing credentials with 401 and WWW-Authenticate
+    RR-1 basic auth > accepts correct credentials and rejects wrong ones
+    RR-1 basic auth > allows passwords containing a colon
+  and 2 more tests!
+
+
+[Survived] LogicalOperator
+src/proxy.ts:11:7
+-     if (scheme === "Basic" && encoded) {
++     if (scheme === "Basic" || encoded) {
+Tests ran:
+    RR-1 basic auth > rejects missing credentials with 401 and WWW-Authenticate
+    RR-1 basic auth > accepts correct credentials and rejects wrong ones
+    RR-1 basic auth > allows passwords containing a colon
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/proxy.ts:20:11
+-         if (decoded.slice(0, separator) === username && decoded.slice(separator + 1) === password) {
++         if (true && decoded.slice(separator + 1) === password) {
+Tests ran:
+    RR-1 basic auth > accepts correct credentials and rejects wrong ones
+    RR-1 basic auth > allows passwords containing a colon
+    RR-4 malformed Authorization header > returns 401 for a header with no colon
+
+
+[Survived] StringLiteral
+src/proxy.ts:26:27
+-     return new NextResponse("Authentication required", {
++     return new NextResponse("", {
+Tests ran:
+    RR-1 basic auth > rejects missing credentials with 401 and WWW-Authenticate
+    RR-1 basic auth > accepts correct credentials and rejects wrong ones
+    RR-4 malformed Authorization header > returns 401 for a header with no colon
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/proxy.ts:32:23
+-   export const config = {
+-     matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+-   };
++   export const config = {};
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/proxy.ts:33:12
+-     matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
++     matcher: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/proxy.ts:33:13
+-     matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
++     matcher: [""],
+Ran all tests for this mutant.
+
+Ran 5.22 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  70.24 |   71.26 |      489 |         2 |        198 |       10 |        6 |
+ app            | 100.00 |  100.00 |        8 |         0 |          0 |        0 |        0 |
+  api           | 100.00 |  100.00 |        8 |         0 |          0 |        0 |        0 |
+   portfolio    | 100.00 |  100.00 |        8 |         0 |          0 |        0 |        0 |
+    route.ts    | 100.00 |  100.00 |        8 |         0 |          0 |        0 |        0 |
+ lib            |  69.38 |   70.47 |      449 |         2 |        189 |       10 |        6 |
+  server        |  69.65 |   71.43 |      278 |         2 |        112 |       10 |        0 |
+   addresses.ts |  77.42 |   77.42 |       24 |         0 |          7 |        0 |        0 |
+   chains.ts    | 100.00 |  100.00 |        9 |         0 |          0 |        0 |        0 |
+   discovery.ts |  84.85 |   84.85 |       55 |         1 |         10 |        0 |        0 |
+   portfolio.ts |  62.08 |   64.48 |      167 |         0 |         92 |       10 |        0 |
+   prices.ts    |  88.89 |   88.89 |       23 |         1 |          3 |        0 |        0 |
+  format.ts     |  87.69 |   87.69 |       57 |         0 |          8 |        0 |        6 |
+  valuation.ts  |  62.30 |   62.30 |      114 |         0 |         69 |        0 |        0 |
+ proxy.ts       |  78.05 |   78.05 |       32 |         0 |          9 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m09:32:03 (36308) INFO JsonReporter[39m Your report can be found at: file:///Users/jg/Documents/code/portfolio/reports/mutation/mutation.json
+[32m09:32:03 (36308) INFO HtmlReporter[39m Your report can be found at: file:///Users/jg/Documents/code/portfolio/reports/mutation/mutation.html
+[32m09:32:03 (36308) INFO MutationTestExecutor[39m Done in 1 minute and 49 seconds.
+exit 0
