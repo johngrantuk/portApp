@@ -1,0 +1,32 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portfolio@0.1.0 coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+      Coverage enabled with v8
+
+
+ Test Files  11 passed (11)
+      Tests  98 passed (98)
+   Start at  11:42:09
+   Duration  1.71s (import 72%, tests 18%, worker 5%, transform 5%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.71 |    98.37 |     100 |     100 |                   
+ .../api/portfolio |     100 |       50 |     100 |     100 |                   
+  route.ts         |     100 |       50 |     100 |     100 | 12                
+ src/lib/server    |   99.55 |    97.91 |     100 |     100 |                   
+  portfolio.ts     |   99.36 |       96 |     100 |     100 | 37,239            
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 99.71% ( 344/345 )
+Branches     : 98.37% ( 182/185 )
+Functions    : 100% ( 86/86 )
+Lines        : 100% ( 281/281 )
+================================================================================

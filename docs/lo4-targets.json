@@ -1,0 +1,28 @@
+{
+  "_note": "LO4 4.2. Targets and motivation; read by scripts/lo4-report.mjs. Prose version in docs/lo4-limitations.md.",
+  "coverage": {
+    "scope": "src/lib, src/proxy.ts, src/app/api (vitest.config.mts)",
+    "statements": 95, "branches": 90, "functions": 95, "lines": 95,
+    "motivation": "Personal dashboard with money-shaped logic but no safety-critical use: near-complete structural coverage of server logic is cheap because the code is small (345 statements), but 100% is not worth chasing for single defensive branches."
+  },
+  "mutation": {
+    "overall": 90,
+    "pureLogicFiles": { "min": 95, "files": ["valuation.ts", "format.ts", "addresses.ts", "proxy.ts", "prices.ts"] },
+    "portfolioTs": 90,
+    "motivation": "Coverage alone gave 87.8% statements yet only ~74% mutation score in LO3, so the oracle strength is the real target. Pure functions have no mocking limit, so 95%. portfolio.ts holds the money logic (merged debt, health factor) so it gets 90% although the viem double caps what is killable."
+  },
+  "requirements": {
+    "coveredRatio": 100,
+    "motivation": "Every requirement should have an automated test or a recorded manual check; a requirement with neither is an unmeasured risk."
+  },
+  "performance": {
+    "qr2": { "requirementMs": 50, "targetP99Ms": 25, "samples": 200,
+      "motivation": "QR-2 requires under 50 ms. Target p99 of half that leaves headroom for a slower CI runner, so the QR-2 test does not flake." },
+    "qr1": { "requirementS": 60, "targetS": 30, "measured": false,
+      "motivation": "Half the route's 60 s maxDuration; live timing needs real addresses and public RPCs, so it is a manual check not yet done." }
+  },
+  "stability": {
+    "runs": 100, "maxFailures": 0,
+    "motivation": "A suite with a timing assertion and random property tests must not flake; 0 failures in 100 runs bounds the flake rate below about 3% at 95% confidence (rule of three)."
+  }
+}

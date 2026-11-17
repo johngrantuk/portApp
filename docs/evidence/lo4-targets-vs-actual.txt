@@ -1,0 +1,26 @@
+4.3  coverage statements                target    >= 95%  actual    99.71%  MET
+4.3  coverage branches                  target    >= 90%  actual    98.37%  MET
+4.3  coverage functions                 target    >= 95%  actual      100%  MET
+4.3  coverage lines                     target    >= 95%  actual      100%  MET
+4.3  mutation score overall             target    >= 90%  actual    94.23%  MET
+4.3  mutation valuation.ts              target    >= 95%  actual    99.20%  MET
+4.3  mutation format.ts                 target    >= 95%  actual    96.92%  MET
+4.3  mutation addresses.ts              target    >= 95%  actual   100.00%  MET
+4.3  mutation proxy.ts                  target    >= 95%  actual    97.56%  MET
+4.3  mutation prices.ts                 target    >= 95%  actual   100.00%  MET
+4.3  mutation portfolio.ts              target    >= 90%  actual    88.10%  MISSED
+4.3  requirements with automated test   target      100%  actual     16/19  MISSED
+     QR-2 samples n=200: mean 0.167 ms, sd 0.102, median 0.139, p95 0.267, p99 0.684, max 0.934
+4.3  QR-2 p99 (ms)                      target     <= 25  actual      0.68  MET
+4.3  QR-1 live refresh (s)              target     <= 30  actual         -  NOT MEASURED
+4.3  flaky: failures in 120 runs        target      <= 0  actual         1  MISSED
+     flake rate 1/120 = 0.83%, Wilson 95% CI [0.15%, 4.57%]
+
+4.4 statistics (mutants as a sample of possible small faults)
+     valid mutants 641: killed 604, survived 37, no coverage 0
+     mutation score 94.23%, Wilson 95% CI [92.15%, 95.78%]
+     survivors classified: equivalent 9, mock-limited 9, real gap 19, unclassified 0
+     score excluding equivalent mutants: 95.57%
+     undetected-fault fraction ~ 4.4% of mutants (real gap + mock-limited), i.e. about 28 of 641 small faults would pass the suite
+     to reach portfolio.ts 90%: kill 6 more mutants there (real gaps in portfolio.ts: 18)
+     to reach a 95% overall score: kill 0 more (real gaps 19; mock-limited 9 need a stricter double)

@@ -1,0 +1,3 @@
+RR-5  NO AUTOMATED TEST
+
+16/19 requirements have an automated test; 3 without.

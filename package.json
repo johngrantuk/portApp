@@ -11,7 +11,9 @@
     "coverage": "vitest run --coverage",
     "trace": "node scripts/trace.mjs",
     "mutation": "stryker run",
-    "mutation:summary": "node scripts/mutation-summary.mjs"
+    "mutation:summary": "node scripts/mutation-summary.mjs",
+    "perf": "vitest run --config vitest.perf.config.mts",
+    "lo4": "node scripts/lo4-report.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
