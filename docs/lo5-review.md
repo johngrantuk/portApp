@@ -41,7 +41,7 @@ Requirement IDs: `docs/requirements.md`. Runs on 2026-11-12 (Vitest 5.1.0, Node 
 
 | Id | Finding | Status |
 |---|---|---|
-| F-5 | First GitHub run (`docs/evidence/lo5-github-run-46466223165.txt`) failed at the type check step: `LayoutProps` is a global type that Next generates into `.next/types/`, which exists after `next dev` locally but not on a fresh checkout. Local `ci:local` runs could not see it. Test-environment fault, not an application bug | Fixed: `typecheck` is now `next typegen && tsc --noEmit` (`package.json`). Reproduced and checked with `.next/` removed: `docs/evidence/lo5-ci-typecheck-failure-fresh-checkout.txt`, `docs/evidence/lo5-ci-typecheck-fixed-fresh-checkout.txt`. A green hosted run is not yet recorded |
+| F-5 | First GitHub run (`docs/evidence/lo5-github-run-46466223165.txt`) failed at the type check step: `LayoutProps` is a global type that Next generates into `.next/types/`, which exists after `next dev` locally but not on a fresh checkout. Local `ci:local` runs could not see it. Test-environment fault, not an application bug | Fixed (green run 3): `typecheck` is now `next typegen && tsc --noEmit` (`package.json`). Reproduced and checked with `.next/` removed: `docs/evidence/lo5-ci-typecheck-failure-fresh-checkout.txt`, `docs/evidence/lo5-ci-typecheck-fixed-fresh-checkout.txt`. |
 | F-6 | Second GitHub run: `check:secrets` RR-5.4 failed because the saved output `docs/evidence/lo5-rr5-response-leak-failing-run.txt` contains the fake key URL from my RR-5 test. The file was untracked when I ran the pipeline locally, so only the committed tree showed it (second thing local runs missed). False positive of the check, not a leak | Fixed: the RR-5.4 pattern ignores keys starting `dummy` (`scripts/check-secrets.mjs`); a key-shaped string without that prefix is still flagged. Failing `docs/evidence/lo5-ci-secrets-false-positive-failing-run.txt`, fixed `docs/evidence/lo5-ci-secrets-false-positive-fixed-run.txt`. Limit: a real key that starts with "dummy" would be missed; RR-5.5 still scans for the actual values when `.env.local` exists |
 
 **Not an issue (checked, and now tested).** Error text shown to the browser comes from `errorMessage` in `src/lib/server/portfolio.ts`, which uses viem's `shortMessage` (no RPC URL); Alchemy discovery errors only contain Alchemy's message. No `NEXT_PUBLIC_` variables exist. The only external link is DeBank, sent when clicked.
@@ -62,7 +62,7 @@ Evidence: this file; `docs/known-bugs.md` (KB-2); `scripts/check-secrets.mjs` an
 | Traceability | `npm run trace` | never (report only; 17/19 requirements have a test) |
 | Tests and coverage gate | `npm run coverage` | a test fails, or coverage is under 95% statements, 90% branches, 95% functions, 95% lines (`vitest.config.mts`) |
 
-The coverage report is uploaded as an artefact. **Not in CI:** mutation testing (`npm run mutation`, minutes long, run by hand in LO3/LO4), the QR-2 sampling (`npm run perf`) and `next build`. **Hosted runs:** run 1 failed at the type check step (F-5); steps 7 to 9 were skipped, so the secrets check and tests have not yet run on GitHub.
+The coverage report is uploaded as an artefact. **Not in CI:** mutation testing (`npm run mutation`, minutes long, run by hand in LO3/LO4), the QR-2 sampling (`npm run perf`) and `next build`. **Hosted runs:** run 1 failed at type check (F-5), a later run failed at the secrets step (F-6), and run 3 passed all steps (`docs/evidence/lo5-github-run-46467997065.txt`).
 
 ## 5.3 Tests embedded in the pipeline
 
@@ -78,5 +78,6 @@ The `coverage` step runs all of `tests/*.test.ts` (101 tests, 12 files: unit `va
 | Deliberate failure A: password comparison in `src/proxy.ts` inverted (`===` to `!==`), then reverted | `docs/evidence/lo5-ci-failing-run-tests.txt` | `PIPELINE FAILED at coverage`; 4 tests failed (RR-1) |
 | Deliberate failure B: temporary client file `src/components/Leak.tsx` reading `process.env.APP_PASSWORD`, then removed | `docs/evidence/lo5-ci-failing-run-secrets.txt` | `PIPELINE FAILED at check:secrets`; RR-5.1 failed |
 | Hosted run 1 (unplanned): `.github/workflows/ci.yml` on a pull request, commit `16d7784` | `docs/evidence/lo5-github-run-46466223165.txt` | Failed at type check (F-5); later steps skipped; diagnosed and fixed locally |
+| Hosted run 3: same workflow, commit `148d0a2` | `docs/evidence/lo5-github-run-46467997065.txt` | Success: all five steps passed, including secrets, traceability and the coverage-gated tests |
 
-**Limit.** The deliberate failures A and B are local runs of the same scripts. Hosted run 1 shows the workflow does run and that it caught a real clean-checkout fault the local runs missed. No green hosted run is recorded yet, and no hosted run shows the tests, coverage gate or secrets step. To close this: push the fix, save the green run URL, and optionally a red hosted run from failure A.
+**Limit.** The deliberate failures A and B are local runs of the same scripts; no hosted run was deliberately broken. The two hosted failures (F-5, F-6) were real faults found by the pipeline, each fixed and followed by a green run. To go further: push failure A to a branch and save the red hosted run.
