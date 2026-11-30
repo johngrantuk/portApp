@@ -37,6 +37,12 @@ Requirement IDs: `docs/requirements.md`. Runs on 2026-11-12 (Vitest 5.1.0, Node 
 | F-3 | `Dashboard.tsx` `refresh` calls `res.json()` before checking `res.ok`. A non-JSON error body (the proxy's plain-text 401, a platform 502 page) shows "Unexpected token…" instead of the status | Low | **Open**, not fixed: cosmetic, no requirement names it. Gap for 4.1 |
 | F-4 | `AddressCard.tsx` `copy` awaits `navigator.clipboard.writeText` with no `catch` (rejects without permission or on insecure origins) and its `setTimeout` is never cleared | Low | **Open**, not fixed. Gap for 4.1 |
 
+**Found by the pipeline (not the review).**
+
+| Id | Finding | Status |
+|---|---|---|
+| F-5 | First GitHub run (`docs/evidence/lo5-github-run-46466223165.txt`) failed at the type check step: `LayoutProps` is a global type that Next generates into `.next/types/`, which exists after `next dev` locally but not on a fresh checkout. Local `ci:local` runs could not see it. Test-environment fault, not an application bug | Fixed: `typecheck` is now `next typegen && tsc --noEmit` (`package.json`). Reproduced and checked with `.next/` removed: `docs/evidence/lo5-ci-typecheck-failure-fresh-checkout.txt`, `docs/evidence/lo5-ci-typecheck-fixed-fresh-checkout.txt`. A green hosted run is not yet recorded |
+
 **Not an issue (checked, and now tested).** Error text shown to the browser comes from `errorMessage` in `src/lib/server/portfolio.ts`, which uses viem's `shortMessage` (no RPC URL); Alchemy discovery errors only contain Alchemy's message. No `NEXT_PUBLIC_` variables exist. The only external link is DeBank, sent when clicked.
 
 **Limits of this review.** One reviewer (the author), so no independent view; no rendering was looked at in a browser, only the JSX was read; the checklist was written by me before the review, so it checks what I already thought of.
@@ -55,7 +61,7 @@ Evidence: this file; `docs/known-bugs.md` (KB-2); `scripts/check-secrets.mjs` an
 | Traceability | `npm run trace` | never (report only; 17/19 requirements have a test) |
 | Tests and coverage gate | `npm run coverage` | a test fails, or coverage is under 95% statements, 90% branches, 95% functions, 95% lines (`vitest.config.mts`) |
 
-The coverage report is uploaded as an artefact. **Not in CI:** mutation testing (`npm run mutation`, minutes long, run by hand in LO3/LO4), the QR-2 sampling (`npm run perf`) and `next build`. **Not yet observed on GitHub:** the workflow has not been pushed, so there is no hosted run yet (gap for 5.4).
+The coverage report is uploaded as an artefact. **Not in CI:** mutation testing (`npm run mutation`, minutes long, run by hand in LO3/LO4), the QR-2 sampling (`npm run perf`) and `next build`. **Hosted runs:** run 1 failed at the type check step (F-5); steps 7 to 9 were skipped, so the secrets check and tests have not yet run on GitHub.
 
 ## 5.3 Tests embedded in the pipeline
 
@@ -70,5 +76,6 @@ The `coverage` step runs all of `tests/*.test.ts` (101 tests, 12 files: unit `va
 | Clean tree | `docs/evidence/lo5-ci-passing-run.txt` | `PIPELINE PASSED`; 101 tests passed, coverage 99.71 / 98.38 / 100 / 100 %, 17/19 requirements traced |
 | Deliberate failure A: password comparison in `src/proxy.ts` inverted (`===` to `!==`), then reverted | `docs/evidence/lo5-ci-failing-run-tests.txt` | `PIPELINE FAILED at coverage`; 4 tests failed (RR-1) |
 | Deliberate failure B: temporary client file `src/components/Leak.tsx` reading `process.env.APP_PASSWORD`, then removed | `docs/evidence/lo5-ci-failing-run-secrets.txt` | `PIPELINE FAILED at check:secrets`; RR-5.1 failed |
+| Hosted run 1 (unplanned): `.github/workflows/ci.yml` on a pull request, commit `16d7784` | `docs/evidence/lo5-github-run-46466223165.txt` | Failed at type check (F-5); later steps skipped; diagnosed and fixed locally |
 
-**Limit.** These are local runs of the same scripts, not GitHub Actions runs. They show that the steps pass and fail as intended; they do not show that `ci.yml` is valid or that it passes on a clean Ubuntu checkout. To close this: push a branch, then save the green run URL and a red run from a branch with failure A applied.
+**Limit.** The deliberate failures A and B are local runs of the same scripts. Hosted run 1 shows the workflow does run and that it caught a real clean-checkout fault the local runs missed. No green hosted run is recorded yet, and no hosted run shows the tests, coverage gate or secrets step. To close this: push the fix, save the green run URL, and optionally a red hosted run from failure A.

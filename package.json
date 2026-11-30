@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src tests scripts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "check:secrets": "node scripts/check-secrets.mjs",
     "ci:local": "sh scripts/ci-local.sh",
     "test": "vitest run",
