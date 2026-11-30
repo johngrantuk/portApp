@@ -56,7 +56,8 @@ check("RR-5.3", ".env.local is git-ignored and no env file is tracked", [
 ]);
 
 const textFiles = tracked.filter((f) => existsSync(join(root, f)) && !/\.(png|ico|jpg|svg|lock)$|package-lock/.test(f));
-const keyUrl = /\.g\.alchemy\.com\/v2\/[A-Za-z0-9_-]{16,}/;
+// Keys starting "dummy" are the fake values used in tests and saved test output; real keys never do.
+const keyUrl = /\.g\.alchemy\.com\/v2\/(?!dummy)[A-Za-z0-9_-]{16,}/;
 check(
   "RR-5.4",
   `no Alchemy key URL in ${textFiles.length} tracked files`,
