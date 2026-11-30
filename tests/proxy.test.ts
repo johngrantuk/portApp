@@ -41,4 +41,10 @@ describe("RR-4 malformed Authorization header", () => {
     process.env.APP_PASSWORD = "pw";
     expect(proxy(req("Basic !!!not-base64!!!")).status).toBe(401);
   });
+  // Found in the LO5 review (KB-2). With no colon, indexOf returns -1, so slice(0, -1) is the decoded string
+  // minus its last character and slice(0) is all of it. A password equal to "<username><one char>" matches.
+  it("returns 401 for a no-colon header even if it equals username plus password", () => {
+    process.env.APP_PASSWORD = "adminX";
+    expect(proxy(req(`Basic ${btoa("adminX")}`)).status).toBe(401);
+  });
 });

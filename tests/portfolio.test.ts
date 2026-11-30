@@ -17,6 +17,7 @@ type Behaviour = {
   failMulticall?: boolean;
   failGetPool?: boolean;
   failNative?: boolean;
+  nativeError?: Error; // thrown instead of the default when failNative is set
   failBalanceOf?: string[]; // token addresses (lowercase) whose balanceOf call fails
   badMeta?: Record<string, "symbol" | "decimals">; // token (lowercase) -> metadata call that fails
 };
@@ -50,7 +51,7 @@ vi.mock("viem", async (orig) => ({
     const b = behaviours.get(chain.id)!;
     return {
       getBalance: async () => {
-        if (b.failNative) throw new Error("native rpc down");
+        if (b.failNative) throw b.nativeError ?? new Error("native rpc down");
         return b.nativeWei;
       },
       readContract: async ({ functionName }: { functionName: string }) => {
@@ -307,3 +308,26 @@ describe("LO3 additional behaviour (found by mutation analysis)", () => {
 });
 
 void ZERO;
+
+// RR-5 (LO5 review, criterion C9): secrets must not reach the response, including through error text.
+describe("RR-5 secrets are not in the response", () => {
+  const KEY = "dummy-alchemy-key-1234567890";
+  const PW = "dummy-password-value";
+  afterEach(() => { delete process.env.ALCHEMY_API_KEY; delete process.env.APP_PASSWORD; });
+
+  it("contains neither ALCHEMY_API_KEY nor APP_PASSWORD, even when an RPC call fails with a URL in its message", async () => {
+    process.env.ALCHEMY_API_KEY = KEY;
+    process.env.APP_PASSWORD = PW;
+    // viem errors carry the request URL in `message` but a clean `shortMessage`; the code reports the short one.
+    const viemLike = Object.assign(new Error(`HTTP request failed.\nURL: https://eth-mainnet.g.alchemy.com/v2/${KEY}`), {
+      shortMessage: "HTTP request failed.",
+    });
+    behaviours.get(1)!.failNative = true;
+    behaviours.get(1)!.nativeError = viemLike;
+    const r = await (await load())();
+    const json = JSON.stringify(r);
+    expect(r.errors.some((e) => e.includes("native balance: HTTP request failed."))).toBe(true);
+    expect(json).not.toContain(KEY);
+    expect(json).not.toContain(PW);
+  });
+});

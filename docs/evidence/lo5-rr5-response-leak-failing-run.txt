@@ -1,0 +1,33 @@
+# Sanity check of the RR-5 response test: errorMessage in src/lib/server/portfolio.ts temporarily changed to use e.message (leaks the RPC URL). Reverted afterwards.
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+
+ ❯ tests/portfolio.test.ts (20 tests | 1 failed) 217ms
+   ❯ RR-5 secrets are not in the response (1)
+     × contains neither ALCHEMY_API_KEY nor APP_PASSWORD, even when an RPC call fails with a URL in its message 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/portfolio.test.ts > RR-5 secrets are not in the response > contains neither ALCHEMY_API_KEY nor APP_PASSWORD, even when an RPC call fails with a URL in its message
+AssertionError: expected '{"fetchedAt":"2026-11-12T21:47:25.904…' not to contain 'dummy-alchemy-key-1234567890'
+
+Expected: "dummy-alchemy-key-1234567890"
+Received: "{"fetchedAt":"2026-11-12T21:47:25.904Z","ethPrice":2000,"assetPrices":{"coingecko:bitcoin":null,"coingecko:solana":null},"addresses":[{"address":"0x0000000000000000000000000000000000000001","label":"Test","holdings":[{"token":"0x00000000000000000000000000000000000000b1","symbol":"TKN","amount":7,"kind":"wallet","trusted":true,"priceKey":"good:0x00000000000000000000000000000000000000b1","id":"good:0x0000000000000000000000000000000000000001:0x00000000000000000000000000000000000000b1:wallet:","chainKey":"GOOD","chainName":"GOOD","marketPrice":null},{"token":"0x00000000000000000000000000000000000000a1","symbol":"USDC","amount":100,"kind":"supply","market":"Mkt","trusted":true,"priceKey":"good:0x00000000000000000000000000000000000000a1","id":"good:0x0000000000000000000000000000000000000001:0x00000000000000000000000000000000000000a1:supply:mkt","chainKey":"GOOD","chainName":"GOOD","marketPrice":null},{"token":"0x00000000000000000000000000000000000000a1","symbol":"USDC","amount":25,"kind":"debt","market":"Mkt","trusted":true,"priceKey":"good:0x00000000000000000000000000000000000000a1","id":"good:0x0000000000000000000000000000000000000001:0x00000000000000000000000000000000000000a1:debt:mkt","chainKey":"GOOD","chainName":"GOOD","marketPrice":null}],"healthFactors":[{"chainName":"GOOD","market":"Mkt","healthFactor":1.5}]}],"errors":["GOOD native balance: HTTP request failed.\nURL: https://eth-mainnet.g.alchemy.com/v2/dummy-alchemy-key-1234567890"]}"
+
+ ❯ tests/portfolio.test.ts:330:22
+    328|     const json = JSON.stringify(r);
+    329|     expect(r.errors.some((e) => e.includes("native balance: HTTP reque…
+    330|     expect(json).not.toContain(KEY);
+       |                      ^
+    331|     expect(json).not.toContain(PW);
+    332|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  21:47:25
+   Duration  343ms (tests 93%, import 4%, transform 2%, worker 1%)
+

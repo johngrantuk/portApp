@@ -10,3 +10,13 @@
 - **Fix:** `src/proxy.ts` wraps `atob` in try/catch and falls through to the 401 response. The test body is unchanged; only `.fails` was removed.
 - **Passing run:** `docs/evidence/rr-4-proxy-invalid-base64-passing-run.txt` (21 passed, 0 failed).
 - **Counts as:** found-then-fixed defect for 4.3 and the test plan's effectiveness (LO2/LO3). It was a gap for 4.1 until fixed.
+
+## KB-2: proxy accepted a no-colon Basic header equal to username plus one character (RR-4)
+
+- **Found by:** LO5 review (`docs/lo5-review.md`, finding F-2), by reading `src/proxy.ts`.
+- **Test:** `tests/proxy.test.ts`, "returns 401 for a no-colon header even if it equals username plus password".
+- **Failing run:** `docs/evidence/lo5-kb2-proxy-no-colon-failing-run.txt` (1 failed, 6 passed; status 200 instead of 401). Saved before any code change.
+- **Diagnosis:** real code bug. `indexOf(":")` returned -1, so `slice(0, -1)` was compared to the username and `slice(0)` to the password. With `APP_PASSWORD="adminX"`, `btoa("adminX")` authenticated. The attacker still needs the password, so severity is low.
+- **Fix:** `src/proxy.ts` requires `separator >= 0`. Test unchanged.
+- **Passing run:** `docs/evidence/lo5-kb2-proxy-no-colon-passing-run.txt` (99 passed, 0 failed).
+- **Counts as:** bug found in review (5.1) and fixed (4.3).

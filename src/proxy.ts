@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
     }
     if (decoded !== null) {
       const separator = decoded.indexOf(":");
-      if (decoded.slice(0, separator) === username && decoded.slice(separator + 1) === password) {
+      if (separator >= 0 && decoded.slice(0, separator) === username && decoded.slice(separator + 1) === password) {
         return NextResponse.next();
       }
     }

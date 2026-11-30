@@ -27,6 +27,8 @@ Levels: **U** unit, **I** integration, **S** system.
 | RR-2 | R | U | An invalid address in `PORTFOLIO_ADDRESSES` fails fast with an error naming it. | `lib/server/addresses.ts` |
 | RR-3 | R | I | One failing chain, RPC call, discovery call or price request is reported in `errors` and does not abort the rest of the response. | `lib/server/portfolio.ts` `getPortfolio` |
 | RR-4 | R | U | Malformed `Authorization` headers must not crash the proxy. | `proxy.ts` |
-| RR-5 | R | S | Secrets (`ALCHEMY_API_KEY`, `APP_PASSWORD`, addresses) are never sent to the browser or committed. | `server-only` imports, `.gitignore` |
+| RR-5 | R | S | Secrets (`ALCHEMY_API_KEY`, `APP_PASSWORD`) are never sent to the browser or committed, and real addresses are never committed. Addresses reach the browser only through `/api/portfolio`, which `APP_PASSWORD` protects when it is set. | `server-only` imports, `.gitignore`, `lib/server/portfolio.ts` `errorMessage` |
 
 Known issue found while writing RR-4: `proxy.ts` calls `atob(encoded)` and `decoded.indexOf(":")` without guarding malformed base64 or a missing colon; see `docs/known-bugs.md` (KB-1) and `docs/test-approach.md`.
+
+RR-5 was reworded during the LO5 review (finding F-1 in `docs/lo5-review.md`): the first version said addresses are never sent to the browser, which contradicted FR-10. Without `APP_PASSWORD` the addresses are served to anyone who can reach the app; that is a documented limit, not a defect.
