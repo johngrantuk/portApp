@@ -1,0 +1,14 @@
+GitHub Actions run 46466223165 (workflow CI, run #1, pull_request, branch software-testing, commit 16d7784)
+https://github.com/johngrantuk/portApp/actions/runs/46466223165/job/142015513265?pr=1
+Conclusion: failure. Step results (from the public API, jobs endpoint):
+ 1 Set up job success
+ 2 Run actions/checkout@v4 success
+ 3 Run actions/setup-node@v4 success
+ 4 Run npm ci success
+ 5 Lint success
+ 6 Type check failure   <- src/app/layout.tsx(27,50): error TS2304: Cannot find name 'LayoutProps'.
+ 7 Secrets and server-only boundary (RR-5) skipped
+ 8 Requirement traceability skipped
+ 9 Unit, integration and system tests with coverage gate (95/90/95/95) skipped
+10 Upload coverage report success
+Cause and fix: docs/lo5-review.md F-5. Local reproduction: docs/evidence/lo5-ci-typecheck-failure-fresh-checkout.txt; fix: docs/evidence/lo5-ci-typecheck-fixed-fresh-checkout.txt

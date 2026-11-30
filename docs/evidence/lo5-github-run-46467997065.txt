@@ -1,0 +1,10 @@
+GitHub Actions run 46467997065 (workflow CI, run #3, pull_request, branch software-testing, commit 148d0a2)
+https://github.com/johngrantuk/portApp/actions/runs/46467997065/job/142021870856?pr=1
+Conclusion: success. Step results (from the public API, jobs endpoint):
+ 5 Lint success
+ 6 Type check success
+ 7 Secrets and server-only boundary (RR-5) success
+ 8 Requirement traceability success
+ 9 Unit, integration and system tests with coverage gate (95/90/95/95) success
+10 Upload coverage report success
+Earlier hosted runs of the same pull request: run 1 (46466223165) failed at type check (F-5); the run with the RR-5.4 false positive (F-6) failed at the secrets step.

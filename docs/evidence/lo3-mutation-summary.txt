@@ -1,0 +1,35 @@
+# Run 1 (baseline, whole valuation.ts incl. constant lists)
+src/lib/server/portfolio.ts        score  62.08  killed 167  survived  92  no-coverage 10
+src/app/api/portfolio/route.ts     score 100.00  killed   8  survived   0  no-coverage 0
+src/lib/format.ts                  score  87.69  killed  57  survived   8  no-coverage 0
+src/lib/server/addresses.ts        score  77.42  killed  24  survived   7  no-coverage 0
+src/lib/server/chains.ts           score 100.00  killed   9  survived   0  no-coverage 0
+src/lib/server/discovery.ts        score  84.85  killed  56  survived  10  no-coverage 0
+src/lib/server/prices.ts           score  88.89  killed  24  survived   3  no-coverage 0
+src/lib/valuation.ts               score  62.30  killed 114  survived  69  no-coverage 0
+src/proxy.ts                       score  78.05  killed  32  survived   9  no-coverage 0
+TOTAL                              score  70.24  killed 491  survived 198  no-coverage 10
+
+# Run 1, same scope as run 2 (valuation.ts lines 84-181 only)
+src/lib/server/portfolio.ts        score  62.08  killed 167  survived  92  no-coverage 10
+src/app/api/portfolio/route.ts     score 100.00  killed   8  survived   0  no-coverage 0
+src/lib/format.ts                  score  87.69  killed  57  survived   8  no-coverage 0
+src/lib/server/addresses.ts        score  77.42  killed  24  survived   7  no-coverage 0
+src/lib/server/chains.ts           score 100.00  killed   9  survived   0  no-coverage 0
+src/lib/server/discovery.ts        score  84.85  killed  56  survived  10  no-coverage 0
+src/lib/server/prices.ts           score  88.89  killed  24  survived   3  no-coverage 0
+src/lib/valuation.ts               score  80.00  killed 100  survived  25  no-coverage 0
+src/proxy.ts                       score  78.05  killed  32  survived   9  no-coverage 0
+TOTAL                              score  74.41  killed 477  survived 154  no-coverage 10
+
+# Run 2 (after LO3 tests)
+src/app/api/portfolio/route.ts     score 100.00  killed   8  survived   0  no-coverage 0
+src/lib/format.ts                  score  96.92  killed  63  survived   2  no-coverage 0
+src/lib/server/addresses.ts        score 100.00  killed  31  survived   0  no-coverage 0
+src/lib/server/chains.ts           score 100.00  killed   9  survived   0  no-coverage 0
+src/lib/server/discovery.ts        score  98.48  killed  65  survived   1  no-coverage 0
+src/lib/server/portfolio.ts        score  88.10  killed 237  survived  32  no-coverage 0
+src/lib/server/prices.ts           score 100.00  killed  27  survived   0  no-coverage 0
+src/lib/valuation.ts               score  99.20  killed 124  survived   1  no-coverage 0
+src/proxy.ts                       score  97.56  killed  40  survived   1  no-coverage 0
+TOTAL                              score  94.23  killed 604  survived  37  no-coverage 0

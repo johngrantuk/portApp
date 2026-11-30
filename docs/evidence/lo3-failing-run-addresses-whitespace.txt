@@ -1,0 +1,29 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+
+ ❯ tests/boundaries.test.ts (26 tests | 1 failed) 30ms
+   ❯ FR-6 / RR-2 address parsing details (3)
+     × trims whitespace around entries and labels, and keeps colons inside labels 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/boundaries.test.ts > FR-6 / RR-2 address parsing details > trims whitespace around entries and labels, and keeps colons inside labels
+Error: Invalid address in PORTFOLIO_ADDRESSES: 0x0000000000000000000000000000000000000001 
+ ❯ getTrackedAddresses src/lib/server/addresses.ts:19:13
+     17|     if (!addr) continue;
+     18|     if (!isAddress(addr, { strict: false })) {
+     19|       throw new Error(`Invalid address in PORTFOLIO_ADDRESSES: ${addr}…
+       |             ^
+     20|     }
+     21|     const address = getAddress(addr);
+ ❯ tests/boundaries.test.ts:51:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  09:33:54
+   Duration  514ms (import 88%, tests 7%, transform 4%, worker 1%)
+

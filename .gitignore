@@ -37,6 +37,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+/.cursor/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# vitest cache
+/.vitest/
+
+# mutation testing
+/.stryker-tmp
+/reports

@@ -1,0 +1,10 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+
+
+ Test Files  11 passed (11)
+      Tests  99 passed (99)
+   Start at  15:28:14
+   Duration  875ms (import 74%, tests 20%, transform 4%, worker 2%)
+

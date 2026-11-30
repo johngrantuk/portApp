@@ -6,7 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint src tests scripts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "ci:local": "sh scripts/ci-local.sh",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "trace": "node scripts/trace.mjs",
+    "mutation": "stryker run",
+    "mutation:summary": "node scripts/mutation-summary.mjs",
+    "perf": "vitest run --config vitest.perf.config.mts",
+    "lo4": "node scripts/lo4-report.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -16,13 +26,18 @@
     "viem": "^2.57.16"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@tailwindcss/turbopack": "^4",
-    "@types/node": "^20",
+    "@types/node": "^22.20.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "fast-check": "^4.10.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.0"
   }
 }

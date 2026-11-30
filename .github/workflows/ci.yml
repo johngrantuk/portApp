@@ -1,0 +1,36 @@
+# LO5 5.2 / 5.3: CI pipeline. Every step is a package.json script, so `npm run ci:local` runs the same sequence.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Secrets and server-only boundary (RR-5)
+        run: npm run check:secrets
+      - name: Requirement traceability
+        run: npm run trace
+      - name: Unit, integration and system tests with coverage gate (95/90/95/95)
+        run: npm run coverage
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/

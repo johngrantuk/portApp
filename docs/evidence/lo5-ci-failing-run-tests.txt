@@ -1,0 +1,144 @@
+# Deliberate failure A: src/proxy.ts password comparison inverted (=== changed to !==). Reverted afterwards.
+::: step: npm run lint
+
+/Users/jg/Documents/code/portfolio/scripts/lo4-report.mjs
+  71:28  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  73:7   warning  'need90' is assigned a value but never used                            @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+::: PASS lint
+::: step: npm run typecheck
+::: PASS typecheck
+::: step: npm run check:secrets
+PASS  RR-5.1  client files (5) do not read process.env or import lib/server
+PASS  RR-5.2  server files (5) import "server-only"
+PASS  RR-5.3  .env.local is git-ignored and no env file is tracked
+PASS  RR-5.4  no Alchemy key URL in 82 tracked files
+PASS  RR-5.5  no tracked file contains any of 17 values from .env.local
+
+5 of 5 checks ok; 0 failed.
+::: PASS check:secrets
+::: step: npm run trace
+FR-1  boundaries.test.ts, valuation.property.test.ts, valuation.test.ts
+FR-2  valuation.property.test.ts, valuation.test.ts
+FR-3  valuation.property.test.ts, valuation.test.ts
+FR-4  boundaries.test.ts, valuation.property.test.ts, valuation.test.ts
+FR-5  boundaries.test.ts, valuation.test.ts
+FR-6  addresses.test.ts, boundaries.test.ts
+FR-7  boundaries.test.ts, discovery.test.ts, portfolio.test.ts
+FR-8  boundaries.test.ts, portfolio.test.ts, prices.test.ts
+FR-9  route.test.ts
+FR-10 NO AUTOMATED TEST
+QR-1  route.test.ts
+QR-2  valuation.test.ts
+LR-1  boundaries.test.ts, format.test.ts
+LR-2  NO AUTOMATED TEST
+RR-1  boundaries.test.ts, proxy.test.ts
+RR-2  addresses.test.ts, boundaries.test.ts
+RR-3  discovery.test.ts, portfolio.test.ts
+RR-4  boundaries.test.ts, proxy.test.ts
+RR-5  secrets.test.ts
+
+17/19 requirements have an automated test; 2 without.
+::: PASS trace
+::: step: npm run coverage
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+      Coverage enabled with v8
+
+ ❯ tests/proxy.test.ts (7 tests | 2 failed) 77ms
+   ❯ RR-1 basic auth (4)
+     × accepts correct credentials and rejects wrong ones 22ms
+     × allows passwords containing a colon 17ms
+ ❯ tests/boundaries.test.ts (26 tests | 2 failed) 56ms
+   ❯ RR-1 / RR-4 proxy details (5)
+     × checks both username and password 15ms
+     × uses APP_USERNAME when set instead of the default 'admin' 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/boundaries.test.ts > RR-1 / RR-4 proxy details > checks both username and password
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ tests/boundaries.test.ts:81:64
+     79|     vi.stubEnv("APP_PASSWORD", "pw");
+     80|     expect(proxy(req(`Basic ${b64("other", "pw")}`)).status).toBe(401);
+     81|     expect(proxy(req(`Basic ${b64("admin", "nope")}`)).status).toBe(40…
+       |                                                                ^
+     82|     expect(proxy(req(`Basic ${b64("admin", "pw")}`)).status).toBe(200);
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/boundaries.test.ts > RR-1 / RR-4 proxy details > uses APP_USERNAME when set instead of the default 'admin'
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ tests/boundaries.test.ts:87:59
+     85|     vi.stubEnv("APP_PASSWORD", "pw");
+     86|     vi.stubEnv("APP_USERNAME", "jo");
+     87|     expect(proxy(req(`Basic ${b64("jo", "pw")}`)).status).toBe(200);
+       |                                                           ^
+     88|     expect(proxy(req(`Basic ${b64("admin", "pw")}`)).status).toBe(401);
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/proxy.test.ts > RR-1 basic auth > accepts correct credentials and rejects wrong ones
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ tests/proxy.test.ts:24:53
+     22|   it("accepts correct credentials and rejects wrong ones", () => {
+     23|     process.env.APP_PASSWORD = "pw";
+     24|     expect(proxy(req(basic("admin", "pw"))).status).toBe(200);
+       |                                                     ^
+     25|     expect(proxy(req(basic("admin", "bad"))).status).toBe(401);
+     26|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/proxy.test.ts > RR-1 basic auth > allows passwords containing a colon
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ tests/proxy.test.ts:29:54
+     27|   it("allows passwords containing a colon", () => {
+     28|     process.env.APP_PASSWORD = "p:w";
+     29|     expect(proxy(req(basic("admin", "p:w"))).status).toBe(200);
+       |                                                      ^
+     30|   });
+     31| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  4 failed | 96 passed (100)
+   Start at  15:29:21
+   Duration  2.54s (import 65%, tests 24%, worker 7%, transform 4%)
+
+::: FAIL coverage
+::: PIPELINE FAILED at coverage

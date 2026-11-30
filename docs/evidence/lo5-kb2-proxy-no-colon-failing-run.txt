@@ -1,0 +1,35 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+
+ ❯ tests/proxy.test.ts (7 tests | 1 failed) 14ms
+   ❯ RR-4 malformed Authorization header (3)
+     × returns 401 for a no-colon header even if it equals username plus password 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/proxy.test.ts > RR-4 malformed Authorization header > returns 401 for a no-colon header even if it equals username plus password
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ tests/proxy.test.ts:48:58
+     46|   it("returns 401 for a no-colon header even if it equals username plu…
+     47|     process.env.APP_PASSWORD = "adminX";
+     48|     expect(proxy(req(`Basic ${btoa("adminX")}`)).status).toBe(401);
+       |                                                          ^
+     49|   });
+     50| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  15:28:09
+   Duration  200ms (import 55%, transform 25%, tests 16%, worker 4%)
+

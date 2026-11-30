@@ -1,0 +1,73 @@
+::: step: npm run lint
+
+/Users/jg/Documents/code/portfolio/scripts/lo4-report.mjs
+  71:28  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  73:7   warning  'need90' is assigned a value but never used                            @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+::: PASS lint
+::: step: npm run typecheck
+::: PASS typecheck
+::: step: npm run check:secrets
+PASS  RR-5.1  client files (5) do not read process.env or import lib/server
+PASS  RR-5.2  server files (5) import "server-only"
+PASS  RR-5.3  .env.local is git-ignored and no env file is tracked
+PASS  RR-5.4  no Alchemy key URL in 82 tracked files
+PASS  RR-5.5  no tracked file contains any of 17 values from .env.local
+
+5 of 5 checks ok; 0 failed.
+::: PASS check:secrets
+::: step: npm run trace
+FR-1  boundaries.test.ts, valuation.property.test.ts, valuation.test.ts
+FR-2  valuation.property.test.ts, valuation.test.ts
+FR-3  valuation.property.test.ts, valuation.test.ts
+FR-4  boundaries.test.ts, valuation.property.test.ts, valuation.test.ts
+FR-5  boundaries.test.ts, valuation.test.ts
+FR-6  addresses.test.ts, boundaries.test.ts
+FR-7  boundaries.test.ts, discovery.test.ts, portfolio.test.ts
+FR-8  boundaries.test.ts, portfolio.test.ts, prices.test.ts
+FR-9  route.test.ts
+FR-10 NO AUTOMATED TEST
+QR-1  route.test.ts
+QR-2  valuation.test.ts
+LR-1  boundaries.test.ts, format.test.ts
+LR-2  NO AUTOMATED TEST
+RR-1  boundaries.test.ts, proxy.test.ts
+RR-2  addresses.test.ts, boundaries.test.ts
+RR-3  discovery.test.ts, portfolio.test.ts
+RR-4  boundaries.test.ts, proxy.test.ts
+RR-5  portfolio.test.ts, secrets.test.ts
+
+17/19 requirements have an automated test; 2 without.
+::: PASS trace
+::: step: npm run coverage
+
+ RUN  v5.1.0 /Users/jg/Documents/code/portfolio
+      Coverage enabled with v8
+
+
+ Test Files  12 passed (12)
+      Tests  101 passed (101)
+   Start at  21:47:47
+   Duration  1.43s (import 64%, tests 25%, worker 6%, transform 4%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.71 |    98.38 |     100 |     100 |                   
+ .../api/portfolio |     100 |       50 |     100 |     100 |                   
+  route.ts         |     100 |       50 |     100 |     100 | 12                
+ src/lib/server    |   99.55 |    97.91 |     100 |     100 |                   
+  portfolio.ts     |   99.36 |       96 |     100 |     100 | 37,239            
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 99.71% ( 344/345 )
+Branches     : 98.38% ( 183/186 )
+Functions    : 100% ( 86/86 )
+Lines        : 100% ( 281/281 )
+================================================================================
+::: PASS coverage
+::: PIPELINE PASSED
